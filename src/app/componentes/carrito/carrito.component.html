@@ -1,0 +1,36 @@
+<h2 class="text-xl font-bold mb-4">Carrito</h2>
+
+@if (carrito().length === 0) {
+  <p>Tu carrito está vacío.</p>
+} @else {
+  <ul class="space-y-2">
+    @for (producto of carrito(); track producto.id) {
+      <li class="p-2 border rounded grid grid-cols-[64px_1fr_auto] gap-3 items-center">
+        <img
+          [src]="producto.imagenUrl || 'https://placehold.co/64x64?text=Foto'"
+          [alt]="producto.nombre"
+          style="width:64px;height:64px;object-fit:cover;border-radius:6px;"
+        />
+        <div>
+          <div class="font-medium">{{ producto.nombre }}</div>
+          <div class="text-green-700">{{ producto.precio | currency:'MXN' }}</div>
+        </div>
+        <button class="bg-red-500 text-white px-2 py-1 rounded" (click)="quitar(producto.id)">
+          Quitar
+        </button>
+      </li>
+    }
+  </ul>
+
+  <div class="mt-4 font-semibold">
+    Total: {{ total() | currency:'MXN' }}
+  </div>
+
+  <button class="mt-2 bg-blue-500 text-white px-4 py-2 rounded" (click)="vaciar()">
+    Vaciar carrito
+  </button>
+
+  <button class="mt-2 bg-purple-500 text-white px-4 py-2 rounded" (click)="exportarXML()">
+    Exportar Recibo XML
+  </button>
+}

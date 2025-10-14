@@ -1,0 +1,20 @@
+<h1 class="text-2xl font-bold mb-4">Catálogo</h1>
+
+<div class="grid grid-cols-2 gap-4">
+  @for (producto of productos; track producto.id) {
+    <div class="p-4 border rounded shadow grid grid-cols-[96px_1fr] gap-3 items-start">
+      <img *ngIf="producto.imagenUrl" [src]="producto.imagenUrl" [alt]="producto.nombre" style="width:96px;height:96px;object-fit:cover;border-radius:6px;" />
+      <div>
+        <h3 class="font-semibold">{{ producto.nombre }}</h3>
+        <p>{{ producto.descripcion }}</p>
+        <p class="text-green-600 font-bold">{{ producto.precio | currency:'MXN' }}</p>
+        <button class="mt-2 bg-green-500 text-white px-3 py-1 rounded" (click)="agregar(producto)">
+          Agregar al carrito
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<hr class="my-6" />
+<app-carrito></app-carrito>

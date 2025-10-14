@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Funda protectora transparente",
+    "description": "Funda TPU para iPhone/Samsung con protección anti golpes",
+    "price": 129.00,
+  "imageUrl": "https://lacasadelascarcasas.com.mx/169849-large_default/funda-ultra-suave-con-cubre-camara-para-iphone-14.jpg",
+    "brand": "Genérica",
+    "category": "Fundas",
+    "stock": 50
+  },
+  {
+    "id": 2,
+    "name": "Cargador rápido 20W USB-C",
+    "description": "Cargador compacto con Power Delivery",
+    "price": 299.00,
+  "imageUrl": "https://m.media-amazon.com/images/I/61e6Ju0vjzL.jpg",
+    "brand": "PowerX",
+    "category": "Cargadores",
+    "stock": 35
+  },
+  {
+    "id": 3,
+    "name": "Cable USB-C trenzado 1m",
+    "description": "Cable resistente, carga y datos",
+    "price": 99.00,
+  "imageUrl": "https://resources.sanborns.com.mx/medios-plazavip/s2/65242/5192073/657a5bc162e8e-d_984179-mlm52860301263_122022-o-1600x1600.jpg?scale=500&qlty=75",
+    "brand": "CablePro",
+    "category": "Cables",
+    "stock": 100
+  },
+  {
+    "id": 4,
+    "name": "Audífonos in-ear con micrófono",
+    "description": "Sonido estéreo, conector 3.5mm",
+    "price": 199.00,
+  "imageUrl": "https://resources.sanborns.com.mx/medios-plazavip/t1/1718862918DNQNP717069MLM74835724113022024Ojpg",
+    "brand": "SoundGo",
+    "category": "Audio",
+    "stock": 60
+  },
+  {
+    "id": 5,
+    "name": "Soporte magnético para auto",
+    "description": "Soporte magnético para rejilla de ventilación",
+    "price": 149.00,
+  "imageUrl": "https://coolboxmx.vtexassets.com/arquivos/ids/159971/PJ098_1.jpg?v=638641078657370000",
+    "brand": "CarMount",
+    "category": "Soportes",
+    "stock": 40
+  }
+]

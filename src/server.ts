@@ -6,27 +6,26 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { catalogRouter } from './api/catalog.routes';
+import { ensureSchemaAndSeed } from './api/db';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+// Parse JSON bodies
+app.use(express.json());
+
+// API routes under /api
+app.use('/api', catalogRouter);
 
 /**
- * Serve static files from /browser
+ * Initialize database schema/seed and serve static files from /browser
  */
+ensureSchemaAndSeed().catch((e) => {
+  console.warn('No se pudo inicializar la base de datos:', e);
+});
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
